@@ -2,7 +2,7 @@
     "name": "chargeafter1/magento-extention",
     "description": "N/A",
     "type": "magento2-module",
-    "version": "1.14.0",
+    "version": "1.14.1",
     "authors": [
         {
             "name": "Taras Lagan",
@@ -25,6 +25,8 @@
         "psr-4": {
             "Chargeafter\\Payment\\": "."
         },
-        "files": [ "registration.php" ]
+        "files": [
+            "registration.php"
+        ]
     }
 }

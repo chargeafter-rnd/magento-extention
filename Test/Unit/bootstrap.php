@@ -36,10 +36,7 @@ while ($directory !== dirname($directory)) {
     $directory = dirname($directory);
 }
 
-fwrite(
-    STDERR,
+throw new RuntimeException(
     'Unable to locate an autoloader: run the suite from inside a Magento installation'
-    . ' or install this module\'s dependencies with Composer.' . PHP_EOL
+    . ' or install this module\'s dependencies with Composer.'
 );
-
-exit(1);
