@@ -15,6 +15,7 @@ use Chargeafter\Payment\Gateway\Validator\PostSaleResponseValidator;
 use Magento\Payment\Gateway\Validator\ResultInterfaceFactory;
 use Magento\Payment\Gateway\Validator\Result;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PostSaleResponseValidatorTest extends TestCase
@@ -25,8 +26,8 @@ class PostSaleResponseValidatorTest extends TestCase
      * @param array $messages
      * @param array $errorCodes
      *
-     * @dataProvider dataProviderTestValidate
      */
+    #[DataProvider('dataProviderTestValidate')]
     public function testValidate(array $validationSubject, bool $isValid, array $messages, array $errorCodes)
     {
         $result = new Result($isValid, $messages);
@@ -47,7 +48,7 @@ class PostSaleResponseValidatorTest extends TestCase
     /**
      * @return array
      */
-    public function dataProviderTestValidate(): array
+    public static function dataProviderTestValidate(): array
     {
         return [
             'Invalid response with message' => [

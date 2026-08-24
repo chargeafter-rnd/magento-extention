@@ -14,6 +14,7 @@ namespace Chargeafter\Payment\Test\Unit\Model\Ui;
 use Chargeafter\Payment\Helper\ApiHelper;
 use Chargeafter\Payment\Model\Ui\ConfigProvider;
 use Magento\Payment\Model\MethodInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ConfigProviderTest extends TestCase
@@ -27,8 +28,8 @@ class ConfigProviderTest extends TestCase
      * @param $shippingEqualsBilling
      * @param $expected
      *
-     * @dataProvider dataProvider
      */
+    #[DataProvider('dataProvider')]
     public function testGetConfig($description, $cdnUrl, $publicKey, $storeId, $customerDataUpdateActive, $shippingEqualsBilling, $expected)
     {
         $method = $this->createMock(MethodInterface::class);
@@ -61,16 +62,16 @@ class ConfigProviderTest extends TestCase
         self::assertEquals($expected, $actual);
     }
 
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
                 'description' => 'description',
-                'cdn_url' => 'cdnUrl',
-                'public_key' => 'publicKey',
-                'store_id' => 'storeId',
-                'customer_data_update_active' => true,
-                'bill_to_equal_ship_to' => true,
+                'cdnUrl' => 'cdnUrl',
+                'publicKey' => 'publicKey',
+                'storeId' => 'storeId',
+                'customerDataUpdateActive' => true,
+                'shippingEqualsBilling' => true,
                 'expected' => [
                     'payment' => [
                         'chargeafter' => [
@@ -86,11 +87,11 @@ class ConfigProviderTest extends TestCase
             ],
             [
                 'description' => 'description',
-                'cdn_url' => 'cdnUrl',
-                'public_key' => 'publicKey',
-                'store_id' => null,
-                'customer_data_update_active' => false,
-                'bill_to_equal_ship_to' => false,
+                'cdnUrl' => 'cdnUrl',
+                'publicKey' => 'publicKey',
+                'storeId' => null,
+                'customerDataUpdateActive' => false,
+                'shippingEqualsBilling' => false,
                 'expected' => [
                     'payment' => [
                         'chargeafter' => [

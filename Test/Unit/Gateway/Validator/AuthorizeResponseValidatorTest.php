@@ -14,6 +14,7 @@ namespace Chargeafter\Payment\Test\Unit\Gateway\Validator;
 use Chargeafter\Payment\Gateway\Validator\AuthorizeResponseValidator;
 use Magento\Payment\Gateway\Validator\ResultInterfaceFactory;
 use Magento\Payment\Gateway\Validator\Result;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionException;
 
@@ -27,9 +28,9 @@ class AuthorizeResponseValidatorTest extends TestCase
      * @return void
      * @throws ReflectionException
      *
-     * @dataProvider dataProviderTestValidate
      *
      */
+    #[DataProvider('dataProviderTestValidate')]
     public function testValidate(array $validationSubject, bool $isValid, array $messages, array $errorCodes)
     {
         $result = new Result($isValid, $messages);
@@ -50,17 +51,70 @@ class AuthorizeResponseValidatorTest extends TestCase
     /**
      * @return array
      */
-    public function dataProviderTestValidate(): array
+    public static function dataProviderTestValidate(): array
     {
         return [
             'Valid response' => [
                 'validationSubject' => [
                     'response' => [
+                        'id' => '000001',
                         'state' => 'AUTHORIZED',
+                        'totalAmount' => 200
                     ]
                 ],
                 'isValid' => true,
                 'messages' => [],
+                'errorCodes' => []
+            ],
+            'Valid response with any other state' => [
+                'validationSubject' => [
+                    'response' => [
+                        'id' => '000001',
+                        'state' => 'PENDING',
+                        'totalAmount' => 200
+                    ]
+                ],
+                'isValid' => true,
+                'messages' => [],
+                'errorCodes' => []
+            ],
+            'Invalid response without id' => [
+                'validationSubject' => [
+                    'response' => [
+                        'state' => 'AUTHORIZED',
+                        'totalAmount' => 200
+                    ]
+                ],
+                'isValid' => false,
+                'messages' => [
+                    'ChargeAfter error. Unable to authorize the charge'
+                ],
+                'errorCodes' => []
+            ],
+            'Invalid response without state' => [
+                'validationSubject' => [
+                    'response' => [
+                        'id' => '000001',
+                        'totalAmount' => 200
+                    ]
+                ],
+                'isValid' => false,
+                'messages' => [
+                    'ChargeAfter error. Unable to authorize the charge'
+                ],
+                'errorCodes' => []
+            ],
+            'Invalid response without totalAmount' => [
+                'validationSubject' => [
+                    'response' => [
+                        'id' => '000001',
+                        'state' => 'AUTHORIZED'
+                    ]
+                ],
+                'isValid' => false,
+                'messages' => [
+                    'ChargeAfter error. Unable to authorize the charge'
+                ],
                 'errorCodes' => []
             ],
             'Invalid response with message' => [

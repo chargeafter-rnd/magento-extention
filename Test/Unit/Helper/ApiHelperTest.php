@@ -13,6 +13,7 @@ namespace Chargeafter\Payment\Test\Unit\Helper;
 
 use Chargeafter\Payment\Helper\ApiHelper;
 use Magento\Payment\Gateway\ConfigInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionException;
 
@@ -33,8 +34,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param bool $expected
-     * @dataProvider  dataProviderTestIsSandboxMode
      */
+    #[DataProvider('dataProviderTestIsSandboxMode')]
     public function testIsSandboxMode(string $environment, bool $expected)
     {
         $this->config->expects($this->once())
@@ -50,7 +51,7 @@ class ApiHelperTest extends TestCase
     /**
      * @return array[]
      */
-    public function dataProviderTestIsSandboxMode()
+    public static function dataProviderTestIsSandboxMode()
     {
         return[
             [
@@ -67,8 +68,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param string $expected
-     * @dataProvider dataProviderTestGetApiUrl
      */
+    #[DataProvider('dataProviderTestGetApiUrl')]
     public function testGetApiUrl(string $environment, string $expected)
     {
         $this->config->expects($this->once())
@@ -84,7 +85,7 @@ class ApiHelperTest extends TestCase
     /**
      * @return string[][]
      */
-    public function dataProviderTestGetApiUrl(): array
+    public static function dataProviderTestGetApiUrl(): array
     {
         return[
             [
@@ -101,8 +102,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param string $expected
-     * @dataProvider dataProviderTestGetApiUrlWithoutVersion
      */
+    #[DataProvider('dataProviderTestGetApiUrlWithoutVersion')]
     public function testGetApiUrlWithoutVersion(string $environment, string $expected)
     {
         $this->config->expects($this->once())
@@ -118,7 +119,7 @@ class ApiHelperTest extends TestCase
     /**
      * @return string[][]
      */
-    public function dataProviderTestGetApiUrlWithoutVersion(): array
+    public static function dataProviderTestGetApiUrlWithoutVersion(): array
     {
         return[
             [
@@ -135,8 +136,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param string $expected
-     * @dataProvider dataProviderTestGetCdnUrl
      */
+    #[DataProvider('dataProviderTestGetCdnUrl')]
     public function testGetCdnUrl(string $environment, string $expected)
     {
         $this->config->expects($this->once())
@@ -149,7 +150,7 @@ class ApiHelperTest extends TestCase
         self::assertSame($expected, $actual);
     }
 
-    public function dataProviderTestGetCdnUrl(): array
+    public static function dataProviderTestGetCdnUrl(): array
     {
         return[
             [
@@ -166,8 +167,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param string $expected
-     * @dataProvider dataProviderTestGetPrivateKey
      */
+    #[DataProvider('dataProviderTestGetPrivateKey')]
     public function testGetPrivateKey(string $environment, string $expected)
     {
         $this->config->expects($this->exactly(2))
@@ -186,8 +187,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param string $expected
-     * @dataProvider dataProviderTestGetStoreId
      */
+    #[DataProvider('dataProviderTestGetStoreId')]
     public function testGetStoreId(string $environment, string $expected)
     {
         $this->config->expects($this->exactly(2))
@@ -203,7 +204,7 @@ class ApiHelperTest extends TestCase
         self::assertSame($expected, $actual);
     }
 
-    public function dataProviderTestGetPrivateKey(): array
+    public static function dataProviderTestGetPrivateKey(): array
     {
         return [
             [
@@ -217,7 +218,7 @@ class ApiHelperTest extends TestCase
         ];
     }
 
-    public function dataProviderTestGetStoreId(): array
+    public static function dataProviderTestGetStoreId(): array
     {
         return [
             [
@@ -234,8 +235,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $environment
      * @param string $expected
-     * @dataProvider dataProviderTestGetPublicKey
      */
+    #[DataProvider('dataProviderTestGetPublicKey')]
     public function testGetPublicKey(string $environment, string $expected)
     {
         $this->config->expects($this->exactly(2))
@@ -251,7 +252,7 @@ class ApiHelperTest extends TestCase
         self::assertSame($expected, $actual);
     }
 
-    public function dataProviderTestGetPublicKey(): array
+    public static function dataProviderTestGetPublicKey(): array
     {
         return [
             [
@@ -268,8 +269,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param string $transactionType
      * @param string $expected
-     * @dataProvider  dataProviderTestGetTransactionType
      */
+    #[DataProvider('dataProviderTestGetTransactionType')]
     public function testGetTransactionType(string $transactionType, string $expected)
     {
         $this->config->expects($this->once())
@@ -285,15 +286,15 @@ class ApiHelperTest extends TestCase
     /**
      * @return array[]
      */
-    public function dataProviderTestGetTransactionType()
+    public static function dataProviderTestGetTransactionType()
     {
         return[
             [
-                'environment' => 'authorization',
+                'transactionType' => 'authorization',
                 'expected' => 'authorization'
             ],
             [
-                'environment' => 'capture',
+                'transactionType' => 'capture',
                 'expected' => 'capture'
             ]
         ];
@@ -302,8 +303,8 @@ class ApiHelperTest extends TestCase
     /**
      * @param int|null $shippingEqualsBilling
      * @param bool $expected
-     * @dataProvider  dataProviderTestIsShippingEqualsBilling
      */
+    #[DataProvider('dataProviderTestIsShippingEqualsBilling')]
     public function testIsShippingEqualsBilling($shippingEqualsBilling, bool $expected)
     {
         $this->config->expects($this->once())
@@ -319,19 +320,19 @@ class ApiHelperTest extends TestCase
     /**
      * @return array[]
      */
-    public function dataProviderTestIsShippingEqualsBilling()
+    public static function dataProviderTestIsShippingEqualsBilling()
     {
         return[
             [
-                'bill_to_equal_ship_to' => 0,
+                'shippingEqualsBilling' => 0,
                 'expected' => false
             ],
             [
-                'bill_to_equal_ship_to' => 1,
+                'shippingEqualsBilling' => 1,
                 'expected' => true
             ],
             [
-                'bill_to_equal_ship_to' => null,
+                'shippingEqualsBilling' => null,
                 'expected' => false
             ]
         ];
@@ -341,8 +342,8 @@ class ApiHelperTest extends TestCase
      * @param int|null $consumerDataUpdateActivate
      * @param bool $expected
      *
-     * @dataProvider dataProviderTestIsConsumerDataUpdateActivate
      */
+    #[DataProvider('dataProviderTestIsConsumerDataUpdateActivate')]
     public function testIsConsumerDataUpdateActivate($consumerDataUpdateActivate, bool $expected)
     {
         $this->config->expects($this->once())
@@ -358,19 +359,19 @@ class ApiHelperTest extends TestCase
     /**
      * @return array[]
      */
-    public function dataProviderTestIsConsumerDataUpdateActivate()
+    public static function dataProviderTestIsConsumerDataUpdateActivate()
     {
         return [
             [
-                'customer_data_update_active' => 1,
+                'consumerDataUpdateActivate' => 1,
                 'expected' => true
             ],
             [
-                'customer_data_update_active' => 0,
+                'consumerDataUpdateActivate' => 0,
                 'expected' => false
             ],
             [
-                'customer_data_update_active' => null,
+                'consumerDataUpdateActivate' => null,
                 'expected' => false
             ]
         ];

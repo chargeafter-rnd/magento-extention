@@ -41,8 +41,9 @@ class Client implements ClientInterface
      */
     public function __construct(
         LaminasClientFactory $httpClientFactory,
-        ConverterInterface   $converter = null
-    ) {
+        ?ConverterInterface  $converter = null
+    )
+    {
         $this->httpClientFactory = $httpClientFactory;
         $this->converter = $converter;
     }

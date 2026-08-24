@@ -4,9 +4,9 @@ Payment extension provides POS financing, installments, and [BNPL for Magento](h
 
 ## Requirements
 
-    PHP 7.2 or higher
-    PHP tested up to 8.1
-    Magento tested up to 2.4.4
+    PHP 7.4 or higher
+    PHP tested up to 8.5
+    Magento tested up to 2.4.9
 
 ## Installation
 ### Using command line

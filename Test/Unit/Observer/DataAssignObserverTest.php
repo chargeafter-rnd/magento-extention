@@ -26,15 +26,22 @@ class DataAssignObserverTest extends TestCase
      */
     public function testExecute()
     {
+        $expectedCalls = [
+            ['token', 'testToken'],
+            ['data', 'testData'],
+        ];
+
         $dataAssignObserver = new DataAssignObserver();
         $data = new DataObject(['additional_data'=>['token'=>'testToken','data'=>'testData']]);
         $paymentInfo = $this->createMock(InfoInterface::class);
         $paymentInfo->expects($this->exactly(2))
             ->method('setAdditionalInformation')
-            ->withConsecutive(
-                ['token','testToken'],
-                ['data','testData']
-            );
+            ->willReturnCallback(function ($key, $value) use (&$expectedCalls) {
+                $expected = array_shift($expectedCalls);
+
+                $this->assertEquals($expected[0], $key);
+                $this->assertEquals($expected[1], $value);
+            });
         $event = new Event(['data'=>$data,'payment_model'=>$paymentInfo]);
         $observer = new Observer(['event'=>$event]);
 

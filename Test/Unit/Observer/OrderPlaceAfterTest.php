@@ -40,8 +40,8 @@ class OrderPlaceAfterTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->orderTaxProcessMock = $this->getMockForAbstractClass(OrderTaxProcessInterface::class);
-        $this->invoiceProcessMock = $this->getMockForAbstractClass(InvoiceProcessInterface::class);
+        $this->orderTaxProcessMock = $this->createMock(OrderTaxProcessInterface::class);
+        $this->invoiceProcessMock = $this->createMock(InvoiceProcessInterface::class);
 
         $orderTaxProcessFactoryMock = $this->getMockBuilder(OrderTaxProcessInterfaceFactory::class)
                                           ->disableOriginalConstructor()

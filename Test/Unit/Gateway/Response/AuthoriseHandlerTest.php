@@ -43,16 +43,21 @@ class AuthoriseHandlerTest extends TestCase
         ];
 
         $additionalInformation = [
-            [$this->equalTo('lender'), $this->equalTo($response['offer']['lender']['name'])],
-            [$this->equalTo('chargeId'), $this->equalTo($response['id'])],
-            [$this->equalTo('chargeTotalAmount'), $this->equalTo($response['totalAmount'])],
-            [$this->equalTo('leaseId'), $this->equalTo($data['lender']['information']['leaseId'])],
+            ['lender', $response['offer']['lender']['name']],
+            ['chargeId', $response['id']],
+            ['chargeTotalAmount', $response['totalAmount']],
+            ['leaseId', $data['lender']['information']['leaseId']],
         ];
 
         $paymentMock = $this->createMock(Payment::class);
         $paymentMock->expects($this->exactly(count($additionalInformation)))
             ->method('setAdditionalInformation')
-            ->withConsecutive(...$additionalInformation);
+            ->willReturnCallback(function ($key, $value) use (&$additionalInformation) {
+                $expected = array_shift($additionalInformation);
+
+                $this->assertEquals($expected[0], $key);
+                $this->assertEquals($expected[1], $value);
+            });
         $paymentMock->expects($this->once())
             ->method('getAdditionalInformation')
             ->with('data')
