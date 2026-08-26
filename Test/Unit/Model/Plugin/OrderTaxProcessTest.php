@@ -22,8 +22,8 @@ class OrderTaxProcessTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->orderResourceMock = $this->getMockForAbstractClass(OrderResourceInterface::class);
-        $loggerInterface = $this->getMockForAbstractClass(LoggerInterface::class);
+        $this->orderResourceMock = $this->createMock(OrderResourceInterface::class);
+        $loggerInterface = $this->createMock(LoggerInterface::class);
 
         $this->orderTaxProcess = new OrderTaxProcess(
             $this->orderResourceMock,

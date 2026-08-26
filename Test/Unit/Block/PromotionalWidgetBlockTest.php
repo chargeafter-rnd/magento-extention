@@ -21,6 +21,7 @@ use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Framework\View\Model\Layout\Merge;
 use Magento\Quote\Api\Data\CartInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PromotionalWidgetBlockTest extends TestCase
@@ -154,10 +155,7 @@ class PromotionalWidgetBlockTest extends TestCase
 
         self::assertSame($expected, $actual);
     }
-
-    /**
-     * @dataProvider getDataProvider
-     */
+    #[DataProvider('getDataProvider')]
     public function testGetData($key, $value)
     {
         $this->block->setData($key, $value);
@@ -167,7 +165,7 @@ class PromotionalWidgetBlockTest extends TestCase
         self::assertSame($value, $actual);
     }
 
-    public function getDataProvider()
+    public static function getDataProvider()
     {
         return [
             ['tag', 'TAG123'],

@@ -11,6 +11,7 @@ use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Quote\Api\CartItemRepositoryInterface;
 use Magento\Quote\Model\Quote;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class QuoteItemsDataUpdateTest extends TestCase
@@ -45,8 +46,8 @@ class QuoteItemsDataUpdateTest extends TestCase
      * @return void
      * @throws LocalizedException
      * @throws NoSuchEntityException
-     * @dataProvider configDataProvider
      */
+    #[DataProvider('configDataProvider')]
     public function testAfterConfig($data, $expected)
     {
         $quoteMock = $this->createMock(Quote::class);
@@ -80,11 +81,9 @@ class QuoteItemsDataUpdateTest extends TestCase
         $productMock = $this->createMock(Product::class);
         $productMock->expects($this->once())->method('getId')->willReturn($index);
         $productMock->expects($this->exactly(2))->method('getDataByKey')
-            ->will($this->returnCallback(
-                function ($key) use ($data) {
-                    return $data['attribute'][$key];
-                })
-            );
+            ->willReturnCallback(function ($key) use ($data) {
+                return $data['attribute'][$key];
+            });
 
         $quoteItemMock = $this->createMock(Quote\Item::class);
         $quoteItemMock->expects($this->any())->method('getProduct')->willReturn($productMock);
@@ -98,7 +97,7 @@ class QuoteItemsDataUpdateTest extends TestCase
     /**
      * @return array
      */
-    public function configDataProvider()
+    public static function configDataProvider()
     {
         return [
             [

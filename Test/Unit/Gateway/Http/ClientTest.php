@@ -16,12 +16,12 @@ use Laminas\Http\Response;
 use Laminas\Http\Client as LaminasClient;
 use Laminas\Http\ClientFactory as LaminasClientFactory;
 use Magento\Payment\Gateway\Http\TransferInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ClientTest extends TestCase
 {
     /**
-     * @dataProvider testPlaceRequestProvider
      * @param $url
      * @param $headers
      * @param $method
@@ -32,6 +32,7 @@ class ClientTest extends TestCase
      * @throws \Magento\Payment\Gateway\Http\ClientException
      * @throws \Magento\Payment\Gateway\Http\ConverterException
      */
+    #[DataProvider('placeRequestProvider')]
     public function testPlaceRequest($url, $headers, $method, $requestBody, $responseBody, $responseCode, $expectResult)
     {
         $transferObject = $this->createMock(TransferInterface::class);
@@ -108,11 +109,11 @@ class ClientTest extends TestCase
         $this->assertSame($expectResult, $result);
     }
 
-    public function testPlaceRequestProvider(): array
+    public static function placeRequestProvider(): array
     {
         return [
             [
-                '/payment/charges',
+                '/post-sale/charges',
                 [
                     'Authorization' => 'Bearer privateKey'
                 ],
@@ -125,7 +126,7 @@ class ClientTest extends TestCase
                 ['body']
             ],
             [
-                '/payment/charges',
+                '/post-sale/charges',
                 [
                     'Authorization' => 'Bearer privateKey',
                     'accept' => 'application/json'
@@ -139,7 +140,7 @@ class ClientTest extends TestCase
                 ['body']
             ],
             [
-                '/payment/charges',
+                '/post-sale/charges',
                 [
                     'Authorization' => 'Bearer privateKey'
                 ],
@@ -150,7 +151,7 @@ class ClientTest extends TestCase
                 ['body']
             ],
             [
-                '/payment/charges',
+                '/post-sale/charges',
                 [
                     'Authorization' => 'Bearer privateKey'
                 ],
@@ -172,7 +173,7 @@ class ClientTest extends TestCase
                 ]
             ],
             [
-                '/payment/charges',
+                '/post-sale/charges',
                 [
                     'Authorization' => 'Bearer privateKey'
                 ],

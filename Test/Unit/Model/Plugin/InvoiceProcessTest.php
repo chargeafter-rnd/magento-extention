@@ -36,7 +36,7 @@ class InvoiceProcessTest extends TestCase
 
         $this->invoiceProcess = new InvoiceProcess(
             $transactionFactoryMock,
-            $this->getMockForAbstractClass(LoggerInterface::class)
+            $this->createMock(LoggerInterface::class)
         );
     }
 

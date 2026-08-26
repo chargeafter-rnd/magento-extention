@@ -24,7 +24,9 @@ class AuthorizeResponseValidator extends ResponseValidator
                 function ($validationSubject) {
                     $response = $validationSubject['response'];
 
-                    $rule = key_exists('state', $response) && mb_strtolower($response['state']) === 'authorized';
+                    $rule = key_exists('id', $response)
+                        && key_exists('state', $response)
+                        && key_exists('totalAmount', $response);
                     $message = __('ChargeAfter error. Unable to authorize the charge');
                     if (key_exists('message', $response)) {
                         $message .= ': ' . $response['message'];

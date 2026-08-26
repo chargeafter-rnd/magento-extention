@@ -21,7 +21,7 @@ class AuthorizeTransferFactory extends TransferFactory
     public function create(array $request): TransferInterface
     {
         return $this->_transferBuilder
-            ->setUri($this->_apiHelper->getApiUrl('/payment/charges', $request['storeId']))
+            ->setUri($this->_apiHelper->getApiUrl('/post-sale/charges', $request['storeId']))
             ->setMethod('POST')
             ->setHeaders([
                 'Authorization'=>'Bearer ' . $this->_apiHelper->getPrivateKey($request['storeId']),

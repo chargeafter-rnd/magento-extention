@@ -2,7 +2,7 @@
     "name": "chargeafter1/magento-extention",
     "description": "N/A",
     "type": "magento2-module",
-    "version": "1.13.0",
+    "version": "1.14.1",
     "authors": [
         {
             "name": "Taras Lagan",
@@ -11,17 +11,22 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "7.0.2||7.0.4||~7.0.6||~7.1.0||~7.2.0||~7.3.0||~7.4.0||~8.1||~8.2",
+        "php": "~7.4.0||~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
         "ext-json": "*",
         "magento/module-payment": ">=100.2 <101",
         "magento/module-checkout": ">=100.2 <101",
         "magento/module-sales": ">=101 <104",
         "magento/module-paypal": ">=100.2 <102"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0"
+    },
     "autoload": {
         "psr-4": {
             "Chargeafter\\Payment\\": "."
         },
-        "files": [ "registration.php" ]
+        "files": [
+            "registration.php"
+        ]
     }
 }

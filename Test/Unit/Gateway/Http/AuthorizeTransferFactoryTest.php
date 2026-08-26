@@ -31,11 +31,11 @@ class AuthorizeTransferFactoryTest extends TestCase
                 'merchantOrderId'=>'000000101',
             ]
         ];
-        $url = '/payment/charges';
+        $url = '/post-sale/charges';
         $apiHelper = $this->createMock(ApiHelper::class);
         $apiHelper->expects($this->once())
             ->method('getApiUrl')
-            ->with('/payment/charges', $request['storeId'])
+            ->with('/post-sale/charges', $request['storeId'])
             ->willReturn($url);
         $transferBuilder = $this->createMock(TransferBuilder::class);
         $transferBuilder->expects($this->once())

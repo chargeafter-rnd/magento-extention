@@ -1,27 +1,32 @@
 # ChargeAfter Magento2 Payment Plugin
 
-Payment extension provides POS financing, installments, and [BNPL for Magento](https://chargeafter.com/magento-consumer-financing/) sites from ChargAfter.  With ChargeAfter, you can provide your shoppers personalized financing from multiple lenders - no matter their credit type or score using a single application, online or in-store.
+Payment extension provides POS financing, installments,
+and [BNPL for Magento](https://chargeafter.com/magento-consumer-financing/) sites from ChargAfter. With ChargeAfter, you
+can provide your shoppers personalized financing from multiple lenders - no matter their credit type or score using a
+single application, online or in-store.
 
 ## Requirements
 
-    PHP 7.2 or higher
-    PHP tested up to 8.1
-    Magento tested up to 2.4.4
+    PHP 7.4 or higher
+    PHP tested up to 8.5
+    Magento tested up to 2.4.9
 
 ## Installation
+
 ### Using command line
 
 Your Magento 2.x extensions can be installed in a few minutes by going through these following steps:
 
 1. Download/purchase the extension (like zip or tar.gz archive)
 2. Login to your Magento 2.x Hosting site using SSH connection (for details contact your hosting provider)
-3. After successful SSH login, using the command line (shell), open the Magento root directory where Magento 2.x is installed
+3. After successful SSH login, using the command line (shell), open the Magento root directory where Magento 2.x is
+   installed
 4. Create directory app/code/Chargeafter/Payment:
     - `mkdir –p app/code/Chargeafter/Payment`
 5. Upload Extension (as Zip or tar.gz) to your Magento 2.x installation root directory
 6. Unzip Extension file in directory app/code/Chargeafter/Payment:
     - `unzip package.zip -d  app/code/Chargeafter/Payment`
-7. Remove  Extension file from  Magento 2.x installation root directory:
+7. Remove Extension file from Magento 2.x installation root directory:
     - `rm  package.zip`
 8. Run the Magento 2.x install command from root:
     - `php bin/magento setup:upgrade`
@@ -33,7 +38,7 @@ Your Magento 2.x extensions can be installed in a few minutes by going through t
 1. Login to the Magento 2 Admin Dashboard
 2. Go to Store > Configuration > Sales > Payment Methods.
 3. All installed payment methods will appears in this section.
-4. Click on OTHER PAYMENT METHODS section and click "Configure" button and update the following configurations.  
+4. Click on OTHER PAYMENT METHODS section and click "Configure" button and update the following configurations.
 
 | Settings                          | Description                                                                                                                                                           | Default                      |
 |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|
@@ -51,11 +56,13 @@ Your Magento 2.x extensions can be installed in a few minutes by going through t
 | Production Public API Key         | Your public production key. Provided by ChargeAfter.                                                                                                                  | Empty                        |
 | Sandbox Private API Key           | Your private sandbox key. Provided by ChargeAfter.                                                                                                                    | Empty                        |
 | Sandbox Public API Key            | Your public sandbox key. Provided by ChargeAfter.                                                                                                                     | Empty                        |
+
 ![img.png](README/img.png)
 
 ## Creating a Widget
 
-The process of creating a widget is nearly the same for each widget type. You can follow the first part of the instructions, and then complete the last part for the specific type of widget you want.
+The process of creating a widget is nearly the same for each widget type. You can follow the first part of the
+instructions, and then complete the last part for the specific type of widget you want.
 
 ![](https://docs.magento.com/user-guide/images/images/widgets.png)
 
@@ -66,7 +73,7 @@ The process of creating a widget is nearly the same for each widget type. You ca
 3. In the Settings section:
     - Set Type to the widget type - "Chargeafter Payment Promotional Widget"
     - Verify that Design Theme is set to the current theme.
-![README/img2.png](README/img2.png)
+      ![README/img2.png](README/img2.png)
 4. Click `Continue`.
 
 ### Step 2: Specify storefront properties and layout
@@ -75,16 +82,18 @@ The process of creating a widget is nearly the same for each widget type. You ca
     - For Widget Title, enter a descriptive title for the widget.  
       This title is visible only from the Admin.
     - For Assign to Store Views, select the store views where the widget will be visible.  
-      You can select a specific store view, or All Store Views. To select multiple views, hold down the Ctrl key (PC) or the Command key (Mac) and click each option.
-    - (Optional) For Sort Order, enter a number to determine the order this item appears with others in the same part of the page. (0 = first, 1 = second, 3 = third, and so on.)
+      You can select a specific store view, or All Store Views. To select multiple views, hold down the Ctrl key (PC) or
+      the Command key (Mac) and click each option.
+    - (Optional) For Sort Order, enter a number to determine the order this item appears with others in the same part of
+      the page. (0 = first, 1 = second, 3 = third, and so on.)
 
 ![](https://docs.magento.com/user-guide/images/images/widget-storefront-properties.png)
 
 2. In the Layout Updates section, click `Add Layout Update`.
 3. Set Display On to the type of page where it is to appear.
 4. In the Container list, choose the area of the page layout where it is to be placed.
-![](https://docs.magento.com/user-guide/images/images/widget-layout-update-home-page.png)
-   
+   ![](https://docs.magento.com/user-guide/images/images/widget-layout-update-home-page.png)
+
 ### Step 3: Complete the widget options
 
 1. In the left panel, choose Widget Options.
